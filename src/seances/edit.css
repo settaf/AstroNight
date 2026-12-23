@@ -1,0 +1,185 @@
+
+:root {
+    --bg: #030916;
+    --surface: #111a2b;
+    --field: #0a1222;
+    --line: #2a364c;
+    --text: #f4f7fb;
+    --muted: #9aa6ba;
+    --cyan: #19f0d8;
+    --purple: #9b5cf6;
+    color-scheme: dark;
+}
+ 
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+ 
+body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 10% 10%, rgba(155, 92, 246, .25), transparent 45%),
+        radial-gradient(ellipse at 90% 15%, rgba(25, 240, 216, .14), transparent 40%),
+        var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, sans-serif;
+}
+ 
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px max(20px, calc((100% - 1140px) / 2));
+    background: #111827;
+    border-bottom: 1px solid var(--line);
+}
+ 
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font: 700 1.25rem Orbitron, sans-serif;
+}
+ 
+.logo svg {
+    width: 30px;
+    fill: none;
+    stroke: var(--purple);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+ 
+.back,
+.cancel {
+    padding: 11px 18px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .9rem;
+}
+ 
+.back:hover,
+.cancel:hover {
+    border-color: var(--cyan);
+}
+ 
+main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 20px;
+}
+ 
+.intro {
+    text-align: center;
+    margin-bottom: 32px;
+}
+ 
+.intro h1 {
+    font: 800 clamp(1.6rem, 5vw, 2.3rem) Orbitron, sans-serif;
+    margin-bottom: 12px;
+}
+ 
+.intro p {
+    color: var(--muted);
+}
+ 
+/* Form card with the same gradient border as the session cards */
+.panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 32px;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    background: linear-gradient(var(--surface), var(--surface)) padding-box,
+        linear-gradient(135deg, var(--cyan), var(--line) 45%, var(--purple)) border-box;
+    box-shadow: 0 12px 40px rgba(155, 92, 246, .18);
+}
+ 
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+ 
+.full {
+    grid-column: 1 / -1;
+}
+ 
+label {
+    font-size: .9rem;
+    font-weight: 600;
+}
+ 
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--field);
+    color: var(--text);
+    font: inherit;
+}
+ 
+textarea {
+    resize: vertical;
+}
+ 
+::placeholder {
+    color: #66728a;
+}
+ 
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(25, 240, 216, .2);
+}
+ 
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+ 
+button {
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--cyan);
+    color: #03201d;
+    font: 700 .9rem Inter, sans-serif;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(25, 240, 216, .4);
+}
+ 
+button:hover {
+    filter: brightness(1.1);
+}
+ 
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+ 
+@media (max-width: 600px) {
+    .panel {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+}
+ 
