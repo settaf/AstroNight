@@ -107,37 +107,37 @@ $libelleBouton = 'Mettre à jour';
 
             <div class="field full">
                 <label for="titre">Title</label>
-                <input type="text" id="titre" name="titre" value="Saturn &amp; Lunar Crater Tour" placeholder="Saturn &amp; Lunar Crater Tour" maxlength="150" required>
+                <input type="text" id="titre" name="titre" value="<?= $old['titre']?>" placeholder="Saturn &amp; Lunar Crater Tour" maxlength="150" required>
             </div>
 
             <div class="field full">
                 <label for="description">Description / telescope</label>
-                <textarea id="description" name="description" rows="4" placeholder="PlaneWave CDK20 Telescope" required>PlaneWave CDK20 Telescope</textarea>
+                <textarea id="description" name="description" rows="4" placeholder="PlaneWave CDK20 Telescope" required> <?= $old['description']?></textarea>
             </div>
 
             <div class="field">
                 <label for="date_seance">Date and time</label>
-                <input type="datetime-local" id="date_seance" name="date_seance" value="2026-12-28T20:00" required>
+                <input type="datetime-local" id="date_seance" name="date_seance" value="<?= $old['date_seance']?>" required>
             </div>
 
             <div class="field">
                 <label for="niveau">Level</label>
                 <select id="niveau" name="niveau" required>
                     <option value="" disabled>Choose a level</option>
-                    <option value="Débutant" selected>Débutant</option>
-                    <option value="Intermédiaire">Intermédiaire</option>
-                    <option value="Avancé">Avancé</option>
+                    <option value="Débutant" <?=$old['niveau']=="debutant"? 'selected':'' ?>> Débutant</option>
+                    <option value="Intermédiaire" <?=$old['niveau']=="intermediaire"? 'selected':'' ?>>Intermédiaire</option>
+                    <option value="Avancé" <?=$old['niveau']=="avance"? 'selected':'' ?>>Avancé</option>
                 </select>
             </div>
 
             <div class="field">
                 <label for="prix">Price per person (DH)</label>
-                <input type="number" id="prix" name="prix" value="150.00" min="0" step="0.01" placeholder="150.00" required>
+                <input type="number" id="prix" name="prix" value="150.00" min="0" step="0.01" placeholder="150.00" value="<?= $old['prix']?>" required>
             </div>
 
             <div class="field">
                 <label for="capacite">Capacity (spots)</label>
-                <input type="number" id="capacite" name="capacite" value="8" min="1" step="1" placeholder="8" required>
+                <input type="number" id="capacite" name="capacite" value="<?= $old['prix']?>" min="1" step="1" placeholder="8" required>
             </div>
 
             <div class="buttons full">
