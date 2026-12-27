@@ -15,3 +15,19 @@ INSERT INTO seances (titre, description, date_seance, capacite, prix, niveau, ag
 ('Découverte de la Lune', 'Observation des cratères au télescope.', '2027-01-10 20:00:00', 20, 50.00, 'debutant', 6),
 ('Initiation à l''astrophotographie', 'Photographier les planètes avec un reflex.', '2027-01-17 21:00:00', 10, 120.00, 'intermediaire', 12),
 ('Soirée enfants : les constellations', 'Atelier ludique et observation à l''œil nu.', '2027-01-24 19:00:00', 25, 30.00, 'debutant', 5);
+
+
+
+
+
+CREATE TABLE users (
+    id       SERIAL PRIMARY KEY,
+    name     VARCHAR(100) NOT NULL,
+    email    VARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role     ENUM('user', 'admin') DEFAULT 'user'
+);
+
+INSERT INTO users (name, email, password, role)
+VALUES ('Admin', 'admin@astronight.ma', 'admin1234', 'admin'),
+VALUES ('Sara', 'sara@example.com', 'user1234');
